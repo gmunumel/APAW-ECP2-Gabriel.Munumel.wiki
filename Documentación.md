@@ -1,28 +1,30 @@
 # Introducción
-> Gestión de las votaciones de temas de interés.
+> Gestión de los taxis de una ciudad dado sus conductores y los vehículos
 >
->Esta aplicación permitirá crear temas de interés por los usuarios y realizar votaciones de los temas existentes.
+>Esta aplicación permitirá tener un registro centralizado de los conductores de taxis y sus vehículos para una ciudad.
 
 ## Entities
 A continuación presentamos el diagrama de clases del paquete de entidades:  
 ![api-architecture-simulation-theme-entities](https://github.com/miw-upm/APAW-api-themes/blob/develop/docs/api-architecture-simulation-theme-entities.png)
 
 # API Rest
-## Crear un nuevo tema `POST /themes` 
-> Admite varias veces el mismo tema, pero no llamadas sin tema o con tema vacío
+## Crear un nuevo conductor `POST /drivers` 
+> Admite varias veces la misma referencia y teléfono, pero no llamadas sin referencia o con referencia vacía. El teléfono puede ser vacío.
 
-Ejemplo: `POST /themes  {Informática}`
+Ejemplo: `POST /drivers  {1234XYZ:666666666}`
 
  Entrada | Respuesta | Respuesta sin tema
 --|--|--
-`themeName: String`<br>Nombre del tema | `CREATED (201)` | `BAD_REQUEST(400) {"error":"ThemeFieldInvalidException"}`
+`reference: String` Referencia del conductor <br> `phone: String` Teléfono del conductor | `CREATED (201)` | `BAD_REQUEST(400)`<br> `{"error":"ReferenceFieldInvalidException"}`<br> `{"error":"PhoneFieldInvalidException"}`
 
-## Lee un tema `GET /themes/{id}`  
-Ejemplo: `GET /themes/2`
+## Obtiene el detalle de un conductor `GET /drivers/{id}`
+> Consulta los conductores por `id`. El `id` debe pertenecer a un conductor y debe ser un entero.
+  
+Ejemplo: `GET /drivers/2`
 
 Parámetros | Respuesta | Respuesta si<br>_id_ no existe<br>_id_ no entero
 --|--|--
--- | `OK (200) {"id":2,"name":"Informática"}` | `BAD_REQUEST(400)`<br> `{"error":"ThemeIdNotFoundException"}`<br>`{"error":"RequestInvalidException"}`
+-- | `OK (200) {"id":2,"referencia":"1234XYZ","phone":"666666666"}` | `BAD_REQUEST(400)`<br> `{"error":"DriverIdNotFoundException"}`<br>`{"error":"RequestInvalidException"}`
 
 ## Media de los votos de un tema `GET /themes/{id}/overage`  
 > Si no hay votaciones devuelve NaN
