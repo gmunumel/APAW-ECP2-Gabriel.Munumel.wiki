@@ -26,14 +26,14 @@ Parámetros | Respuesta | Respuesta si<br>_id_ no existe<br>_id_ no entero
 --|--|--
 -- | `OK (200) {"id":2,"referencia":"1234XYZ","phone":"666666666"}` | `BAD_REQUEST(400)`<br> `{"error":"DriverIdNotFoundException"}`<br>`{"error":"RequestInvalidException"}`
 
-## Media de los votos de un tema `GET /themes/{id}/overage`  
-> Si no hay votaciones devuelve NaN
+## Actualización de la información de un conductor `PATCH /drivers/{id}`  
+> Admite varias veces la misma referencia y teléfono. No admite referencia vacía. Pero el teléfono puede ser vacío. En caso de ser vacío se actualiza a vacío el valor. Por ejemplo, para el cuerpo `{1234XYZ:}` como no se específica el teléfono entonces se actualiza en vacío. Si se tiene el cuerpo `{1234XYZ}` no se modifica el teléfono dado que no se define. 
 
-Ejemplo: `GET /themes/2/overage`
+Ejemplo: `PATCH /drivers/2  {1234XYZ:666666666}` 
 
 Parámetros | Respuesta | Respuesta si<br>_id_ no existe<br>_id_ no entero
 --|--|--
--- | `OK (200) {2.51}` | `BAD_REQUEST(400)`<br> `{"error":"ThemeIdNotFoundException"}`<br>`{"error":"RequestInvalidException"}`
+-- | `OK (200)` | `BAD_REQUEST(400)`<br> `{"error":"ReferenceFieldInvalidException"}`<br> `{"error":"PhoneFieldInvalidException"}`
 
 ## Lista de los votos de un tema `GET /themes/{id}/votes`  
 Ejemplo: `GET /themes/2/votes`
