@@ -33,7 +33,7 @@ Ejemplo: `PATCH /drivers/2  {1234XYZ:666666666}`
 
 Parámetros | Respuesta | Respuesta si<br>_id_ no existe<br>_id_ no entero
 --|--|--
--- | `OK (200)` | `BAD_REQUEST(400)`<br> `{"error":"ReferenceFieldInvalidException"}`<br> `{"error":"PhoneFieldInvalidException"}`
+-- | `OK (200)` | `BAD_REQUEST(400)`<br> `{"error":"DriverIdNotFoundException"}`<br> `{"error":"NumberFormatException"}`
 
 ## Lista de los votos de un tema `GET /themes/{id}/votes`  
 Ejemplo: `GET /themes/2/votes`
