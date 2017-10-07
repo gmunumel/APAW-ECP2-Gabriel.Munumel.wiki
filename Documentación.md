@@ -15,7 +15,7 @@ Ejemplo: `POST /drivers  {1234XYZ:666666666}`
 
  Entrada | Respuesta | Respuesta sin tema
 --|--|--
-`reference: String` Referencia del conductor <br> `phone: String` Teléfono del conductor | `CREATED (201)` | `BAD_REQUEST(400)`<br> `{"error":"ReferenceFieldInvalidException"}`<br> `{"error":"PhoneFieldInvalidException"}`
+`reference: String` Referencia del conductor <br> `phone: String` Teléfono del conductor | `CREATED (201)` | `BAD_REQUEST(400)`<br> `{"error":"DriverFieldInvalidException"}`
 
 ## Obtiene el detalle de un conductor `GET /drivers/{id}`
 > Consulta los conductores por `id`. El `id` debe pertenecer a un conductor y debe ser un entero.
