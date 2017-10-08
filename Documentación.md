@@ -52,3 +52,11 @@ Ejemplo: `GET /drivers/2/vehicles`
 Parámetros | Respuesta | Respuesta si<br>_id_ no existe<br>_id_ no entero
 --|--|--
 -- | `OK (200) {{"id":2,"referencia":"1234XYZ","phone":"666666666"}, [{"id":1,"brand":"BMW","model":"T1000","fuel":"GASOLINE"}, {"id":2,"brand":"Mercedes","model":"CLQ","fuel":"DIESEL"}]}` | `BAD_REQUEST(400)`<br> `{"error":"DriverIdNotFoundException"}`<br>`{"error":"NumberFormatException"}`
+
+## Lista de todos los vehículos `GET /vehicles`
+  
+Ejemplo: `GET /vehicles`
+
+Parámetros | Respuesta
+--|--
+-- | `OK (200)` <br>`[{"id":1,"brand":"BMW","model":"T1000","driver":1,"fuel":"GASOLINE"}, {"id":2,"brand":"Mercedes","model":"CLQ","driver":1,"fuel":"DIESEL"}]`
