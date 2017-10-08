@@ -40,6 +40,6 @@ Parámetros | Respuesta | Respuesta si<br>_id_ no existe<br>_id_ no entero
  
 Ejemplo: `POST /vehicles  {BMW:T1000:1:GASOLINE}`
 
-Entrada | Respuesta | Respuesta si<br>_brand_ no existe<br>_model_ no existe<br>_driverId_ no existe<br>_fuel_ no seleccionada GASOLINE or DIESEL
+Entrada | Respuesta | Respuesta si<br>_brand_ no vacío<br>_model_ no vacío<br>_driverId_ no existe<br>_fuel_ no seleccionada GASOLINE or DIESEL
 --|--|--
 `brand: String` nombre de la marca <br> `model : String` nombre del modelo <br> `driverId: int` id del conductor <br>`fuel: enum` GASOLINE or DIESEL | `CREATED (201)`|`BAD_REQUEST(400)`<br> `{"error":"DriverIdNotFoundException"}`<br> `{"error":"VehicleFieldInvalidException"}`
