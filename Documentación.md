@@ -35,9 +35,11 @@ Parámetros | Respuesta | Respuesta si<br>_id_ no existe<br>_id_ no entero
 --|--|--
 -- | `OK (200)` | `BAD_REQUEST(400)`<br> `{"error":"DriverIdNotFoundException"}`<br> `{"error":"NumberFormatException"}`
 
-## Crear un Vehículo `POST /vehicles`  
+## Crear un Vehículo `POST /vehicles` 
+> Admite varias veces la misma marca, modelo, id del conductor y combustible, pero no llamadas sin marca, modelo, id del conductor o combustible. Tampoco está permitido que ninguno de los campos sea vacío. 
+ 
 Ejemplo: `POST /vehicles  {BMW:T1000:1:GASOLINE}`
 
 Entrada | Respuesta | Respuesta si<br>_brand_ no existe<br>_model_ no existe<br>_driverId_ no existe<br>_fuel_ no seleccionada GASOLINE or DIESEL
 --|--|--
-`brand: String` nombre de la marcha <br> `model : String` nombre del modelo <br> `driverId: int` id del conductor <br>`fuel: enum` GASOLINE or DIESEL | `CREATED (201)`|`BAD_REQUEST(400)`<br> `{"error":"DriverIdNotFoundException"}`<br> `{"error":"VehicleFieldInvalidException"}`
+`brand: String` nombre de la marca <br> `model : String` nombre del modelo <br> `driverId: int` id del conductor <br>`fuel: enum` GASOLINE or DIESEL | `CREATED (201)`|`BAD_REQUEST(400)`<br> `{"error":"DriverIdNotFoundException"}`<br> `{"error":"VehicleFieldInvalidException"}`
