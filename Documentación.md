@@ -5,10 +5,10 @@
 
 ## Entities
 A continuación presentamos el diagrama de clases del paquete de entidades:  
-![api-architecture-simulation-theme-entities](https://github.com/miw-upm/APAW-api-themes/blob/develop/docs/api-architecture-simulation-theme-entities.png)
+![api-architecture-simulation-vehicles-drivers-entities](https://github.com/gmunumel/APAW-ECP2-Gabriel.Munumel/blob/develop/ECP-vehicle-driver.png)
 
 # API Rest
-## Crear un nuevo conductor `POST /drivers` 
+## Crear un conductor `POST /drivers` 
 > Admite varias veces la misma referencia y teléfono, pero no llamadas sin referencia o con referencia vacía. El teléfono puede ser vacío.
 
 Ejemplo: `POST /drivers  {1234XYZ:666666666}`
@@ -35,22 +35,9 @@ Parámetros | Respuesta | Respuesta si<br>_id_ no existe<br>_id_ no entero
 --|--|--
 -- | `OK (200)` | `BAD_REQUEST(400)`<br> `{"error":"DriverIdNotFoundException"}`<br> `{"error":"NumberFormatException"}`
 
-## Lista de los votos de un tema `GET /themes/{id}/votes`  
-Ejemplo: `GET /themes/2/votes`
+## Crear un Vehículo `POST /vehicles`  
+Ejemplo: `POST /vehicles  {BMW:T1000:1:GASOLINE}`
 
-Parámetros | Respuesta | Respuesta si<br>_id_ no existe<br>_id_ no entero
+Entrada | Respuesta | Respuesta si<br>_brand_ no existe<br>_model_ no existe<br>_driverId_ no existe<br>_fuel_ no seleccionada GASOLINE or DIESEL
 --|--|--
--- | `OK (200) {{"id":2,"name":"Informática"},[3,5,7]}}` | `BAD_REQUEST(400)`<br> `{"error":"ThemeIdNotFoundException"}`<br>`{"error":"RequestInvalidException"}`
-
-## Vota un tema `POST /votes`  
-Ejemplo: `POST /votes  {1:4}`
-
-Entrada | Respuesta | Respuesta si<br>_themeId_ no existe<br>_vote_<0 o _vote_>10
---|--|--
-`themeId: int` id del tema <br>`vote: int` voto | `CREATED (201)`|`BAD_REQUEST(400)`<br> `{"error":"ThemeIdNotFoundException"}`<br>` {"error":"VoteInvalidException"}`
-
-## Lista de los votos `GET /votes`  
-
-Parámetros| Respuesta 
---|--
--- | `OK (200) [{"themeName":"Informática","voteValue":3},{"themeName":"Ocio","voteValue":10}]`
+`brand: String` nombre de la marcha <br> `model : String` nombre del modelo <br> `driverId: int` id del conductor <br>`fuel: enum` GASOLINE or DIESEL | `CREATED (201)`|`BAD_REQUEST(400)`<br> `{"error":"DriverIdNotFoundException"}`<br> `{"error":"VehicleFieldInvalidException"}`
