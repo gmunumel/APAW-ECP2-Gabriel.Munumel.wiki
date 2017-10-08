@@ -43,3 +43,12 @@ Ejemplo: `POST /vehicles  {BMW:T1000:1:GASOLINE}`
 Entrada | Respuesta | Respuesta si<br>_brand_ no vacío<br>_model_ no vacío<br>_driverId_ no existe<br>_fuel_ no seleccionada GASOLINE or DIESEL
 --|--|--
 `brand: String` nombre de la marca <br> `model : String` nombre del modelo <br> `driverId: int` id del conductor <br>`fuel: enum` GASOLINE or DIESEL | `CREATED (201)`|`BAD_REQUEST(400)`<br> `{"error":"VehicleFieldInvalidException"}`<br> `{"error":"DriverIdNotFoundException"}`<br> `{"error":"IllegalArgumentException"}`
+
+## Lista de vehículos para un conductor `GET /drivers/{id}/vehicles`
+> El `id` debe pertenecer a un conductor y debe ser un entero.
+  
+Ejemplo: `GET /drivers/2/vehicles`
+
+Parámetros | Respuesta | Respuesta si<br>_id_ no existe<br>_id_ no entero
+--|--|--
+-- | `OK (200) {{"id":2,"referencia":"1234XYZ","phone":"666666666"}, [{"id":1,"brand":"BMW","model":"T1000","fuel":"GASOLINE"}, {"id":2,"brand":"Mercedes","model":"CLQ","fuel":"DIESEL"}]}` | `BAD_REQUEST(400)`<br> `{"error":"DriverIdNotFoundException"}`<br>`{"error":"NumberFormatException"}`
